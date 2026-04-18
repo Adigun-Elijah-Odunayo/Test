@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mount Sinai Youths | The Kinetic Anchor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/framer-motion@11.0.3/dist/framer-motion.js"></script>
+<script defer="" src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#ffffff",
+                      "primary-fixed-dim": "#b4c7e9",
+                      "surface": "#f8f9fa",
+                      "primary-container": "#061c36",
+                      "secondary-fixed": "#c5e7ff",
+                      "surface-variant": "#e1e3e4",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "secondary-fixed-dim": "#7fd0ff",
+                      "surface-container": "#edeeef",
+                      "tertiary": "#000000",
+                      "inverse-primary": "#b4c7e9",
+                      "on-error": "#ffffff",
+                      "tertiary-container": "#1b1c1c",
+                      "surface-bright": "#f8f9fa",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "secondary": "#00658c",
+                      "surface-container-low": "#f3f4f5",
+                      "surface-tint": "#4d5f7d",
+                      "on-tertiary-container": "#858383",
+                      "on-secondary-container": "#004b68",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "outline": "#74777e",
+                      "on-primary-container": "#7285a4",
+                      "outline-variant": "#c4c6ce",
+                      "on-primary-fixed-variant": "#354764",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed-variant": "#004c6a",
+                      "inverse-on-surface": "#f0f1f2",
+                      "inverse-surface": "#2e3132",
+                      "surface-container-highest": "#e1e3e4",
+                      "background": "#f8f9fa",
+                      "secondary-container": "#31bfff",
+                      "on-background": "#191c1d",
+                      "on-secondary-fixed": "#001e2d",
+                      "primary-fixed": "#d5e3ff",
+                      "on-surface": "#191c1d",
+                      "surface-dim": "#d9dadb",
+                      "on-surface-variant": "#44474d",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed": "#e4e2e1",
+                      "on-primary-fixed": "#061c36",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "surface-container-high": "#e7e8e9",
+                      "primary": "#000000"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.5rem",
+                      "lg": "0.5rem",
+                      "xl": "1.5rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "body": ["Inter"],
+                      "label": ["Plus Jakarta Sans"]
+              },
+              "animation": {
+                'float-slow': 'float 15s ease-in-out infinite',
+                'float-medium': 'float 10s ease-in-out infinite alternate',
+                'pulse-soft': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                'reveal': 'reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              },
+              "keyframes": {
+                float: {
+                  '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+                  '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                  '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                },
+                reveal: {
+                  '0%': { opacity: '0', transform: 'translateY(20px)' },
+                  '100%': { opacity: '1', transform: 'translateY(0)' },
+                }
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .kinetic-gradient {
+            background: linear-gradient(135deg, #061c36 0%, #00658c 100%);
+        }
+        .mesh-gradient-bg {
+            background-color: #f8f9fa;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(201,100%,92%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(210,100%,95%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(190,100%,90%,1) 0, transparent 50%);
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-secondary-container overflow-x-hidden">
+<!-- Floating Orbs Background -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+<div class="orb bg-secondary w-[500px] h-[500px] top-[-10%] left-[-5%] animate-float-slow"></div>
+<div class="orb bg-primary-fixed-dim w-[400px] h-[400px] bottom-[10%] right-[-5%] animate-float-medium"></div>
+<div class="orb bg-secondary-container w-[300px] h-[300px] top-[40%] left-[20%] animate-pulse-soft"></div>
+</div>
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl border-b border-slate-100 shadow-sm">
+<div class="flex justify-between items-center h-20 px-8 max-w-screen-2xl mx-auto">
+<div class="text-xl font-extrabold tracking-tighter text-slate-950 flex items-center gap-2">
+<span class="w-8 h-8 bg-primary-container rounded flex items-center justify-center text-white text-xs">YC</span>
+            Youth Chapel
+        </div>
+<div class="hidden md:flex items-center space-x-8 font-['Plus_Jakarta_Sans'] font-bold tracking-tight">
+<a class="text-slate-600 hover:text-cyan-700 transition-colors duration-300" href="#">Sermons</a>
+<a class="text-slate-600 hover:text-cyan-700 transition-colors duration-300" href="#">Events</a>
+<a class="text-slate-600 hover:text-cyan-700 transition-colors duration-300" href="#">Ministries</a>
+<a class="text-slate-600 hover:text-cyan-700 transition-colors duration-300" href="#">About</a>
+<a class="text-slate-600 hover:text-cyan-700 transition-colors duration-300" href="#">Give</a>
+</div>
+<button class="bg-secondary text-on-secondary px-8 py-3 rounded-full font-bold transition-all scale-95 active:scale-90 hover:bg-opacity-90 hover:shadow-lg hover:shadow-secondary/20">
+            Join Us
+        </button>
+</div>
+</nav>
+<main class="relative z-10 pt-20">
+<!-- Hero Section with Slideshow -->
+<section class="relative min-h-[90vh] flex items-center overflow-hidden" x-data="{ active: 0, slides: [
+        'https://lh3.googleusercontent.com/aida-public/AB6AXuArS0vW0G4m5L2Lg28qH1-7Iq5y2g56P7vL-G_Z4X5z0L_n5zL-G_Z4X5z0L_n5zL-G_Z4X5z0L_n5zL-G_Z4X5z0L_n5zL-G_Z4X5z0L_n5z',
+        'https://lh3.googleusercontent.com/aida-public/AB6AXuBaX_N_z_P_n_z_L_G_Z4X5z0L_n5zL-G_Z4X5z0L_n5zL-G_Z4X5z0L_n5zL-G_Z4X5z0L_n5zL-G_Z4X5z0L_n5z',
+        'https://lh3.googleusercontent.com/aida-public/AB6AXuDaX_N_z_P_n_z_L_G_Z4X5z0L_n5zL-G_Z4X5z0L_n5zL-G_Z4X5z0L_n5zL-G_Z4X5z0L_n5zL-G_Z4X5z0L_n5z'
+    ] }" x-init="setInterval(() =&gt; active = (active + 1) % 3, 5000)">
+<!-- Slideshow Background (Simulated with thematic descriptions as real IDs aren't provided for white garment youth) -->
+<div class="absolute inset-0 z-0">
+<template x-for="(slide, index) in [0, 1, 2]">
+<div class="absolute inset-0" x-show="active === index" x-transition:enter="transition ease-out duration-1000" x-transition:enter-end="opacity-100 scale-100" x-transition:enter-start="opacity-0 scale-110" x-transition:leave="transition ease-in duration-1000" x-transition:leave-end="opacity-0 scale-105" x-transition:leave-start="opacity-100 scale-100">
+<img :src="index === 0 ? 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;q=80&amp;w=2069' : (index === 1 ? 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&amp;fit=crop&amp;q=80&amp;w=2070' : 'https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&amp;fit=crop&amp;q=80&amp;w=2070')" alt="Nigerian youth in professional/spiritual setting" class="w-full h-full object-cover brightness-[0.4]"/>
+</div>
+</template>
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container/80 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-screen-2xl mx-auto px-8 w-full">
+<div class="max-w-4xl" x-data="{ loaded: false }" x-init="setTimeout(() =&gt; loaded = true, 100)">
+<span :class="loaded ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'" class="inline-block text-secondary-container font-bold tracking-[0.2em] uppercase mb-4 text-sm transition-all duration-700 delay-100">
+                    Welcome to Mount Sinai Youths
+                </span>
+<h1 :class="loaded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'" class="text-6xl md:text-8xl font-extrabold text-white tracking-tighter leading-tight mb-8 transition-all duration-1000 delay-300">
+                    WE ARE MOUNT SINAI <span class="text-secondary-container underline decoration-secondary-container/30">YOUTHS</span>
+</h1>
+<p :class="loaded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'" class="text-xl text-white/80 max-w-xl mb-10 leading-relaxed transition-all duration-1000 delay-500">
+                    A dynamic movement of young leaders grounded in faith, pursuing excellence, and shaping the future through spiritual authority.
+                </p>
+<div :class="loaded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'" class="flex flex-wrap gap-4 transition-all duration-1000 delay-700">
+<button class="bg-secondary text-on-secondary px-10 py-4 rounded-full font-bold text-lg hover:scale-105 hover:bg-opacity-95 transition-all shadow-xl shadow-secondary/30">
+                        Discover More
+                    </button>
+<button class="bg-white/10 backdrop-blur-md text-white border border-white/20 px-10 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all">
+                        Watch Live
+                    </button>
+</div>
+</div>
+</div>
+<!-- Slideshow Indicators -->
+<div class="absolute bottom-12 left-8 z-20 flex gap-2">
+<template x-for="(slide, index) in [0, 1, 2]">
+<button :class="active === index ? 'w-12 bg-secondary' : 'w-3 bg-white/40'" @click="active = index" class="h-1.5 rounded-full transition-all duration-500"></button>
+</template>
+</div>
+</section>
+<!-- Stability Section -->
+<section class="py-32 relative overflow-hidden">
+<div class="max-w-screen-2xl mx-auto px-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+<div class="relative reveal-on-scroll" data-reveal="">
+<div class="bg-secondary-container rounded-2xl w-full h-[600px] overflow-hidden rotate-2 hover:rotate-0 transition-transform duration-700">
+<img class="w-full h-full object-cover scale-110 hover:scale-100 transition-transform duration-1000" data-alt="a close-up of hands of different people joining together in a circle signifying brotherhood and unity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmsXe82Dg9ENClRloYLGAJwWvPU46wQriD7-WiCYo1j9lUtxTJFY3OB5GqpQ3mwr59U9t37eSBPS4kI7r2Jat5mvlVsi6WRNnLAcgxWPI_rT3fcNU8vtHObTrlmopimyDWXhAlF1Pw_ELSkippiw059OUvsPeeAr6xejKtik3tvxWqdLlaT3xgjgLXav2I9joSooYW7HVYC-weXCWtzb7ZCK08Rpimk6SixHRhOFsxakobJskKKEWO44hUbcByyuOfcXS6po_CwqI3"/>
+</div>
+<div class="absolute -bottom-12 -right-12 p-12 bg-white rounded-2xl shadow-2xl max-w-sm hidden md:block border border-slate-100 hover:-translate-y-2 transition-transform">
+<h3 class="text-2xl font-bold text-primary-container mb-4">Firm Foundation</h3>
+<p class="text-on-surface-variant">Building a legacy that withstands the tests of time and culture.</p>
+</div>
+</div>
+<div class="reveal-on-scroll" data-reveal="">
+<h2 class="text-5xl font-extrabold text-primary-container tracking-tighter mb-8 leading-tight">
+                        Stability in a <br/>Changing World
+                    </h2>
+<div class="space-y-6 text-lg text-on-surface-variant">
+<p>
+                            In an era of rapid shifts and cultural tides, we stand anchored. Our commitment is to foster spiritual maturity that goes beyond emotions, developing a deep-rooted understanding of divine truth.
+                        </p>
+<p>
+                            Brotherhood at Mount Sinai isn't just a term; it's our identity. We walk together, ensuring no one is left behind as we climb towards our collective summit.
+                        </p>
+</div>
+<div class="mt-12 flex items-center gap-12">
+<div class="flex flex-col">
+<span class="text-5xl font-extrabold text-secondary counter-animate" data-target="500">500+</span>
+<span class="text-sm font-bold uppercase tracking-widest text-on-surface-variant mt-2">Active Members</span>
+</div>
+<div class="w-px h-16 bg-outline-variant/30"></div>
+<div class="flex flex-col">
+<span class="text-5xl font-extrabold text-secondary counter-animate" data-target="15">15+</span>
+<span class="text-sm font-bold uppercase tracking-widest text-on-surface-variant mt-2">Global Hubs</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Core Services -->
+<section class="py-32 bg-surface-container-low/50 relative">
+<div class="max-w-screen-2xl mx-auto px-8 relative z-10">
+<div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-4 reveal-on-scroll" data-reveal="">
+<div>
+<span class="text-secondary font-bold tracking-widest uppercase text-sm">Ministrations</span>
+<h2 class="text-5xl font-extrabold text-primary-container tracking-tighter mt-2">Core Services</h2>
+</div>
+<p class="text-on-surface-variant max-w-md text-left lg:text-right">
+                    Join our weekly and periodic gatherings designed to refuel your spirit and sharpen your leadership capacity.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Sunday Service Card -->
+<div class="group relative overflow-hidden rounded-2xl bg-white transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 reveal-on-scroll" data-reveal="">
+<div class="h-80 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="interior of a modern church hall with warm stage lighting and rows of seats ready for a youth service" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6fuaAqEU5yx1MHoOd15FOMl35K9n8bWF7H5loxZZ8jYqHJgVABp5-wdfEVHqh7KdWCNGa6CdqFyuzceztSTW0S3hHPlJkzgeNLbW9mtbKMWBC1wdlP1cvaSJB76kiMWya8X0voj_2R7vRNAo7y0UC98mWldhJYiZWru9_j9UOWt168x8lZ4FohXNzGJO2_FkZ51-xf0bf2DNWATwdHZ92fCVPfrDyuIogloI_Pggmx0iy-FNYIAT3qIWFFR9HW2mlEIgFuPEoGcb8"/>
+</div>
+<div class="p-10">
+<div class="flex justify-between items-start mb-6">
+<div class="bg-secondary-fixed text-on-secondary-fixed px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Weekly</div>
+<span class="material-symbols-outlined text-secondary text-3xl group-hover:rotate-12 transition-transform">auto_awesome</span>
+</div>
+<h3 class="text-3xl font-bold text-primary-container mb-4">Sunday Service</h3>
+<p class="text-on-surface-variant mb-8 text-lg">
+                            Experience transformative worship and practical teachings every Sunday at 9:00 AM. A place where the Word meets modern reality.
+                        </p>
+<a class="text-secondary font-bold flex items-center group/link" href="#">
+                            Learn More 
+                            <span class="material-symbols-outlined ml-2 transition-transform group-hover/link:translate-x-2">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Quarterly Vigil Card -->
+<div class="group relative overflow-hidden rounded-2xl bg-white transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 reveal-on-scroll" data-reveal="">
+<div class="h-80 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="a cinematic low-light shot of a crowd with hands raised in prayer during a powerful evening gathering" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPvJ34mxYyv9gSF3T4bZejdnwkwXZ--9YidMBqqmXpJhqM9F7rSvWGqBFWf7JOL7iL-XeBRrDKfFGiyY7RGberybzJ_z-a4fMkwE871pXaBD80OoiIQ2D69fnoAoIAB0NxT_ZVlB_EVOeY1VTYGa_eJDLowlXqL27DMZT-zNtVAeYFqJ00kdPm1o-qGAk6ynln8ZbpdL0tfImFoc4XmsXULTqI4QRU5uTB0ueme46FHBnoirqlizBsD1H5eOaNAjAzQh9_TlJiDMdC"/>
+</div>
+<div class="p-10">
+<div class="flex justify-between items-start mb-6">
+<div class="bg-primary-container text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Quarterly</div>
+<span class="material-symbols-outlined text-secondary text-3xl group-hover:rotate-12 transition-transform">dark_mode</span>
+</div>
+<h3 class="text-3xl font-bold text-primary-container mb-4">Quarterly Vigil</h3>
+<p class="text-on-surface-variant mb-8 text-lg">
+                            Intensive prayer nights dedicated to spiritual breakthroughs and seeking the face of the Almighty. A night of encounter.
+                        </p>
+<a class="text-secondary font-bold flex items-center group/link" href="#">
+                            Set Reminder 
+                            <span class="material-symbols-outlined ml-2 transition-transform group-hover/link:translate-x-2">notifications</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Upcoming Programs (Bento Grid) -->
+<section class="py-32 bg-primary-container text-white relative overflow-hidden">
+<!-- Background Elements -->
+<div class="absolute inset-0 z-0">
+<div class="orb bg-secondary-container w-[800px] h-[800px] top-[-20%] left-[-10%] opacity-10 animate-float-slow"></div>
+</div>
+<div class="max-w-screen-2xl mx-auto px-8 relative z-10">
+<div class="mb-20 text-center reveal-on-scroll" data-reveal="">
+<h2 class="text-5xl font-extrabold tracking-tighter">Upcoming Programs</h2>
+<p class="text-on-primary-container mt-4 text-xl opacity-80">Mark your calendars for these life-changing encounters.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 md:grid-rows-2 gap-6 min-h-[700px]">
+<!-- GOTE XVII -->
+<div class="md:col-span-8 md:row-span-2 relative group overflow-hidden rounded-2xl bg-secondary p-12 flex flex-col justify-end min-h-[400px] reveal-on-scroll" data-reveal="">
+<div class="absolute inset-0 transition-transform duration-1000 group-hover:scale-105">
+<img class="w-full h-full object-cover opacity-30 mix-blend-overlay" data-alt="large energetic youth conference with stage lights and a massive audience cheering" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEL0yO413WvyX2tPwJ8SMMnxlda2Ssril3uh94BeAyDgjQxIwWjzl6TkUtkLMmoEAK9X4FfvCNihGJTuSBcEi5Xw70rVaDgvA1qstH2Lri6XDi9eLokxzrDaHT2Y0z3ovC0RKrMCrTDBJbkhBp4dfyoCoDyKSETdxdBofB5KNRVfgy1W2CAy14qp5GclOwchccliIjDixNt3NdjMHKzu6BaIgf-pcstxUlf1TmtcTyoVCe8fmWpDgUGsyOoDQmD707kd1Fe2Zr7OYz"/>
+</div>
+<div class="relative z-10">
+<span class="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full text-xs font-bold uppercase mb-6 inline-block">Flagship Event</span>
+<h3 class="text-6xl font-extrabold tracking-tighter mb-4">GOTE XVII</h3>
+<p class="text-2xl text-white/80 mb-8 max-w-xl">The Gathering of the Elect. A sacred assembly for the called, the chosen, and the faithful.</p>
+<button class="bg-white text-primary-container px-12 py-4 rounded-full font-bold text-lg hover:bg-secondary-container hover:text-white transition-all transform hover:scale-105 active:scale-95">
+                            Register Now
+                        </button>
+</div>
+</div>
+<!-- 12 Hours with Christ -->
+<div class="md:col-span-4 md:row-span-1 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 flex flex-col justify-between hover:bg-white/10 transition-colors reveal-on-scroll" data-reveal="">
+<div>
+<span class="material-symbols-outlined text-secondary-container text-4xl mb-4 animate-pulse">schedule</span>
+<h3 class="text-2xl font-bold mb-2">12 HOURS WITH CHRIST</h3>
+<p class="text-white/60">An uninterrupted marathon of worship, word, and wonder.</p>
+</div>
+<div class="mt-8 pt-6 border-t border-white/10 flex justify-between items-center group cursor-pointer">
+<span class="font-bold">Next Date: July 14</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">arrow_outward</span>
+</div>
+</div>
+<!-- Gen-Z Leadership -->
+<div class="md:col-span-4 md:row-span-1 bg-white rounded-2xl p-8 flex flex-col justify-between text-primary-container hover:shadow-2xl transition-all reveal-on-scroll" data-reveal="">
+<div>
+<span class="material-symbols-outlined text-secondary text-4xl mb-4">leaderboard</span>
+<h3 class="text-2xl font-bold mb-2">GEN-Z LEADERSHIP</h3>
+<p class="text-on-surface-variant">Equipping the next generation with ethical and spiritual influence.</p>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/30 flex justify-between items-center">
+<span class="font-bold">Starting: August 02</span>
+<span class="material-symbols-outlined text-secondary">groups</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Connect with the Summit -->
+<section class="py-32 relative">
+<div class="max-w-screen-2xl mx-auto px-8">
+<div class="bg-white rounded-3xl overflow-hidden flex flex-col lg:flex-row shadow-2xl border border-slate-100 reveal-on-scroll" data-reveal="">
+<div class="lg:w-1/2 p-16 md:p-24 flex flex-col justify-center bg-surface-container-low/30 relative">
+<div class="relative z-10">
+<h2 class="text-5xl font-extrabold text-primary-container tracking-tighter mb-8 leading-tight">
+                            Connect with <br/>the Summit
+                        </h2>
+<p class="text-on-surface-variant text-xl mb-12">
+                            Have questions or want to volunteer? Reach out to our team. We're here to help you find your place in our movement.
+                        </p>
+<div class="space-y-6">
+<div class="flex items-center gap-6 group">
+<div class="w-12 h-12 rounded-2xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed group-hover:bg-secondary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<p class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Email Us</p>
+<p class="text-lg font-bold text-primary-container">hello@mountsinaiyouths.org</p>
+</div>
+</div>
+<div class="flex items-center gap-6 group">
+<div class="w-12 h-12 rounded-2xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed group-hover:bg-secondary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<p class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Visit Us</p>
+<p class="text-lg font-bold text-primary-container">Sinai Summit Plaza, Central District</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2 bg-white p-16 md:p-24">
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Full Name</label>
+<input class="w-full px-6 py-4 bg-surface-container-low rounded-xl border-none focus:ring-2 focus:ring-secondary/30 transition-all" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Email Address</label>
+<input class="w-full px-6 py-4 bg-surface-container-low rounded-xl border-none focus:ring-2 focus:ring-secondary/30 transition-all" placeholder="john@example.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Subject</label>
+<select class="w-full px-6 py-4 bg-surface-container-low rounded-xl border-none focus:ring-2 focus:ring-secondary/30 transition-all appearance-none">
+<option>Join a Ministry</option>
+<option>Sponsorship</option>
+<option>Counseling</option>
+<option>Volunteer Opportunities</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Message</label>
+<textarea class="w-full px-6 py-4 bg-surface-container-low rounded-xl border-none focus:ring-2 focus:ring-secondary/30 transition-all" placeholder="How can we help you?" rows="4"></textarea>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-5 rounded-full font-bold text-lg hover:shadow-2xl hover:shadow-secondary/30 transition-all transform hover:-translate-y-1">
+                            Send Message
+                        </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-16 px-8 bg-slate-100 relative z-10 border-t border-slate-200">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-screen-2xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-['Plus_Jakarta_Sans'] font-bold text-slate-900 mb-6 text-xl">Youth Chapel</div>
+<p class="text-slate-500 font-['Inter'] text-sm tracking-wide leading-relaxed">
+                Building a global community of youths empowered by the Spirit to excel in every sphere of life.
+            </p>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 uppercase tracking-widest text-xs">Quick Links</h4>
+<div class="flex flex-col space-y-4 font-['Inter'] text-sm tracking-wide">
+<a class="text-slate-500 hover:text-cyan-600 transition-colors" href="#">Locations</a>
+<a class="text-slate-500 hover:text-cyan-600 transition-colors" href="#">Volunteer</a>
+<a class="text-secondary font-bold hover:underline transition-all" href="#">Register Now</a>
+<a class="text-slate-500 hover:text-cyan-600 transition-colors" href="#">Contact Us</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 uppercase tracking-widest text-xs">Support</h4>
+<div class="flex flex-col space-y-4 font-['Inter'] text-sm tracking-wide">
+<a class="text-slate-500 hover:text-cyan-600 transition-colors" href="#">Privacy Policy</a>
+<a class="text-slate-500 hover:text-cyan-600 transition-colors" href="#">Terms of Service</a>
+<a class="text-slate-500 hover:text-cyan-600 transition-colors" href="#">FAQ</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 uppercase tracking-widest text-xs">Newsletter</h4>
+<p class="text-slate-500 text-sm mb-4">Stay updated with our latest programs.</p>
+<div class="flex gap-2">
+<input class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/20 outline-none" placeholder="Email" type="text"/>
+<button class="bg-secondary text-white p-3 rounded-xl hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-screen-2xl mx-auto mt-16 pt-8 border-t border-slate-200">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-center md:text-left text-slate-500 font-['Inter'] text-sm tracking-wide">
+                © 2024 Youth Chapel Movement. Built for the next generation.
+            </p>
+<div class="flex gap-6">
+<a class="text-slate-400 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-slate-400 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-slate-400 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">chat_bubble</span></a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Intersection Observer for Reveal on Scroll
+    const observerOptions = {
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                // If it has a counter-animate class, start the counter
+                const counters = entry.target.querySelectorAll('.counter-animate');
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    animateValue(counter, 0, target, 2000);
+                });
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+        el.classList.add('reveal-on-scroll');
+        observer.observe(el);
+    });
+
+    function animateValue(obj, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            obj.innerHTML = Math.floor(progress * (end - start) + start) + (end > 100 ? "+" : "+");
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+</script>
+</body></html>
